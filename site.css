@@ -1,0 +1,271 @@
+/* צבעי Material 3, מחושבים מצבע האייקון (material-color-utilities, TonalSpot) */
+:root, [data-brand="kulmus"] { color-scheme: light; --primary: #00677c; --on-primary: #ffffff; --primary-container: #b2ebff; --on-primary-container: #004e5e; --secondary: #4b626a; --secondary-container: #cee7f0; --on-secondary-container: #344a52; --tertiary: #585c7e; --on-tertiary: #ffffff; --tertiary-container: #dfe0ff; --on-tertiary-container: #414465; --surface: #f5fafd; --surface-container-lowest: #ffffff; --surface-container-low: #eff4f7; --surface-container: #eaeff1; --surface-container-high: #e4e9eb; --surface-container-highest: #dee3e6; --on-surface: #171c1e; --on-surface-variant: #40484b; --outline: #70787c; --outline-variant: #bfc8cc; --inverse-surface: #2c3133; --inverse-on-surface: #ecf1f4; --inverse-primary: #86d1e9 }
+[data-brand="ozer"] { color-scheme: light; --primary: #006874; --on-primary: #ffffff; --primary-container: #9eeffe; --on-primary-container: #004f58; --secondary: #4a6267; --secondary-container: #cde7ec; --on-secondary-container: #334b4f; --tertiary: #535e7d; --on-tertiary: #ffffff; --tertiary-container: #dae2ff; --on-tertiary-container: #3b4665; --surface: #f5fafb; --surface-container-lowest: #ffffff; --surface-container-low: #eff5f6; --surface-container: #e9eff0; --surface-container-high: #e3e9ea; --surface-container-highest: #dee3e5; --on-surface: #171d1e; --on-surface-variant: #3f484a; --outline: #6f797b; --outline-variant: #bfc8ca; --inverse-surface: #2b3133; --inverse-on-surface: #ecf2f3; --inverse-primary: #82d3e1 }
+@media (prefers-color-scheme: dark) {
+  :root, [data-brand="kulmus"] { color-scheme: dark; --primary: #86d1e9; --on-primary: #003642; --primary-container: #004e5e; --on-primary-container: #b2ebff; --secondary: #b2cad3; --secondary-container: #344a52; --on-secondary-container: #cee7f0; --tertiary: #c1c4eb; --on-tertiary: #2a2e4d; --tertiary-container: #414465; --on-tertiary-container: #dfe0ff; --surface: #0f1416; --surface-container-lowest: #090f11; --surface-container-low: #171c1e; --surface-container: #1b2022; --surface-container-high: #252b2d; --surface-container-highest: #303638; --on-surface: #dee3e6; --on-surface-variant: #bfc8cc; --outline: #899296; --outline-variant: #40484b; --inverse-surface: #dee3e6; --inverse-on-surface: #2c3133; --inverse-primary: #00677c }
+  [data-brand="ozer"] { color-scheme: dark; --primary: #82d3e1; --on-primary: #00363d; --primary-container: #004f58; --on-primary-container: #9eeffe; --secondary: #b1cbd0; --secondary-container: #334b4f; --on-secondary-container: #cde7ec; --tertiary: #bbc6ea; --on-tertiary: #24304d; --tertiary-container: #3b4665; --on-tertiary-container: #dae2ff; --surface: #0e1415; --surface-container-lowest: #090f10; --surface-container-low: #171d1e; --surface-container: #1b2122; --surface-container-high: #252b2c; --surface-container-highest: #303637; --on-surface: #dee3e5; --on-surface-variant: #bfc8ca; --outline: #899294; --outline-variant: #3f484a; --inverse-surface: #dee3e5; --inverse-on-surface: #2b3133; --inverse-primary: #006874 }
+}
+
+/* ---- בסיס ---- */
+
+@font-face { font-family: "Google Sans"; src: url(fonts/google-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+
+:root {
+  --edge: clamp(16px, 4vw, 40px);
+  --spring: cubic-bezier(.38, 1.21, .22, 1);        /* M3 Expressive: תנועה */
+  --spring-fast: cubic-bezier(.42, 1.67, .21, .9);
+  --ease: cubic-bezier(.2, 0, 0, 1);                /* M3: צבע ושקיפות */
+}
+*, *::before, *::after { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px }
+body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 17px/1.6 "Google Sans", system-ui, sans-serif; overflow-wrap: break-word }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+img, video, svg { display: block; max-width: 100% }
+a { color: var(--primary); text-underline-offset: .2em; text-decoration-thickness: 1px }
+h1, h2, h3 { font-weight: 500; text-wrap: balance }
+h2 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.1 }
+h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25 }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: var(--edge) }
+.sub { margin-top: 14px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--on-surface-variant) }
+.i { width: 24px; height: 24px; flex: none; fill: currentColor }
+.off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; inset-inline-start: 16px; top: -80px; z-index: 9; padding: 12px 20px; border-radius: 12px; background: var(--inverse-surface); color: var(--inverse-on-surface) }
+.skip:focus { top: 12px }
+
+/* ---- כפתורים ---- */
+
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border: 0; border-radius: 28px;
+  font: 500 17px/1.2 "Google Sans", system-ui, sans-serif; text-decoration: none; cursor: pointer; overflow: hidden; transition: border-radius .35s var(--spring-fast) }
+.btn::after, .apps button::after, .group button::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity .2s var(--ease); pointer-events: none }
+.btn:hover::after, .apps button:hover::after, .group button:hover::after { opacity: .08 }
+.btn:active::after, .apps button:active::after, .group button:active::after { opacity: .14 }
+.btn:active { border-radius: 14px }
+.filled { background: var(--primary); color: var(--on-primary) }
+.tonal { background: var(--secondary-container); color: var(--on-secondary-container) }
+.small { min-height: 44px; padding: 8px 20px; font-size: 16px }
+.actions { display: flex; flex-wrap: wrap; gap: 12px }
+
+/* ---- סרגל עליון ---- */
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--surface) }
+.bar .wrap { display: flex; align-items: center; gap: 8px; min-height: 76px }
+.brand { display: flex; align-items: center; gap: 12px; margin-inline-end: auto; min-height: 48px; font-size: 24px; font-weight: 500; color: var(--on-surface); text-decoration: none }
+.bar nav { display: flex; align-items: center; gap: 4px }
+.bar nav a:not(.btn) { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 22px; font-weight: 500; font-size: 16px; color: var(--on-surface-variant); text-decoration: none }
+.bar nav a:not(.btn):hover { background: var(--surface-container-high) }
+
+/* ---- טלפון עם הקלטה ---- */
+
+.phone { position: relative; width: var(--phone, 300px); max-width: 100%; padding: 8px; border-radius: 46px; background: #22292c; isolation: isolate }
+.phone video, .phone img { width: 100%; height: auto; border-radius: 38px; background: var(--surface-container-high) }
+.phone .halt { position: absolute; z-index: 1; inset-inline-end: -26px; bottom: 30px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; display: none; place-items: center; background: var(--tertiary-container); color: var(--on-tertiary-container); cursor: pointer; transition: border-radius .3s var(--spring-fast) }
+.js .phone .halt { display: grid }
+.phone .halt:hover { border-radius: 24px }
+.halt .i + .i, .playing .halt .i:first-child { display: none }
+.playing .halt .i + .i { display: block }
+/* הצורה שמאחורי הטלפון גדלה לפי עוצמת הקול שבהקלטה */
+.stage { position: relative; display: grid; justify-items: center }
+.stage > .shape { position: absolute; z-index: 0; inset: 50% auto auto 50%; width: var(--shape, 520px); height: var(--shape, 520px); max-width: none; fill: var(--fill, var(--tertiary-container));
+  transform: translate(-50%, -50%) rotate(calc(var(--turn, 0) * 1deg)) scale(calc(.94 + .1 * var(--v, 0))) }
+
+/* מה שנאמר: בועה שהמילים שלה נדלקות יחד עם ההקלטה */
+.say { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; padding: 16px 24px 18px 20px; border-radius: 30px 30px 30px 8px; background: var(--primary); color: var(--on-primary); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.35; font-weight: 500 }
+.say .wave { flex: none; width: 46px; height: 28px; overflow: hidden }
+.say .wave path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; transform-origin: 0 14px; transform: translateX(calc(var(--run, 0) * 1px)) scaleY(calc(.07 + .93 * var(--v, 0))) }
+.js .say s { text-decoration: none; opacity: .5; transition: opacity .25s var(--ease) }
+.js .say s.on, .js .still .say s { opacity: 1 }
+.say s { text-decoration: none }
+.got { display: flex; align-items: center; gap: 12px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.35; font-weight: 500 }
+.got .i { color: var(--primary) }
+
+/* ---- פתיח ---- */
+
+.hero { position: relative; border-radius: clamp(32px, 4vw, 56px); background: var(--primary-container); color: var(--on-primary-container); overflow: hidden }
+.hero h1 { font-size: clamp(50px, 6.7vw, 100px); line-height: .98; font-weight: 600; letter-spacing: -.02em }
+.hero .lead { margin-top: 26px; max-width: 27em; font-size: clamp(18px, 1.65vw, 22px); line-height: 1.55 }
+.hero .actions { margin-top: 34px }
+.hero .tonal { background: var(--surface); color: var(--on-primary-container) }
+.hero .need { margin-top: 18px; font-size: 16px }
+.hero .stage { gap: 20px; --fill: var(--surface) }
+.hero .say { position: relative; border-radius: 8px 30px 30px 30px }
+
+/* ---- איפה זה עובד ---- */
+
+.section { padding-block: clamp(64px, 8vw, 120px) 0 }
+.places { margin-top: clamp(28px, 3.4vw, 48px) }
+.apps { display: none }
+.js .apps { display: flex }
+.apps button { position: relative; display: flex; align-items: center; gap: 14px; border: 0; font: 500 18px/1.2 "Google Sans", system-ui, sans-serif; color: var(--on-surface); background: var(--surface-container); cursor: pointer; overflow: hidden; transition: border-radius .4s var(--spring), background-color .25s var(--ease) }
+.apps .blob { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-secondary-container) }
+.apps .blob .shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--secondary-container); transition: transform .6s var(--spring), fill .25s var(--ease) }
+.apps .blob .i { position: relative }
+.apps [aria-selected="true"] { background: var(--primary-container); color: var(--on-primary-container) }
+.apps [aria-selected="true"] .blob { color: var(--on-primary) }
+.apps [aria-selected="true"] .blob .shape { fill: var(--primary); transform: rotate(60deg) }
+.take { position: relative; border-radius: 40px; background: var(--surface-container); overflow: hidden }
+.take + .take { margin-top: 12px }
+.js .take + .take { margin-top: 0 }
+.take[hidden] { display: none }
+.take .stage { --shape: 480px }
+.take .tell { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: 18px }
+.take .tell > p:not(.say):not(.got) { max-width: 30ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--on-surface-variant) }
+.take .say { margin-top: 10px }
+
+.after { margin-top: 24px; font-size: clamp(17px, 1.5vw, 20px); color: var(--on-surface-variant) }
+
+/* ---- עוזר: דוגמאות לבקשות, ואיך פותחים ---- */
+
+.asks { display: flex; flex-wrap: wrap; gap: 8px }
+.asks li { padding: 11px 20px 13px; border-radius: 24px 24px 24px 6px; background: var(--primary-container); color: var(--on-primary-container); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; font-weight: 500 }
+.take .asks { flex-direction: column; align-items: flex-start }
+.more { margin-top: clamp(32px, 3.4vw, 48px) }
+.more h3 { margin-bottom: 16px }
+.more .asks li { background: var(--surface-container); color: var(--on-surface) }
+.split { display: grid; gap: 40px; align-items: center }
+.ways { display: grid; gap: 22px; margin-top: 32px }
+.ways li { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center }
+.ways .i { width: 56px; height: 56px; padding: 14px; border-radius: 20px; background: var(--on-tertiary-container); color: var(--tertiary-container) }
+.ways strong { display: block; font-weight: 500; font-size: 20px }
+
+/* ---- עמוד הכניסה ---- */
+
+.open { padding-block: clamp(40px, 6vw, 84px) clamp(28px, 3.4vw, 48px) }
+.open h1 { font-size: clamp(44px, 6.7vw, 100px); line-height: 1; font-weight: 600; letter-spacing: -.02em }
+.open .sub { margin-top: 20px }
+.gates { display: grid; gap: 12px }
+.gate { display: grid; gap: 36px; justify-items: center; align-content: start; border-radius: clamp(32px, 4vw, 56px); padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px) 0; background: var(--primary-container); color: var(--on-primary-container); overflow: hidden }
+.gate .pitch { justify-self: stretch }
+.gate h2 { display: flex; align-items: center; gap: 18px }
+.gate p { margin-top: 14px; font-size: clamp(17px, 1.5vw, 20px) }
+.gate .btn.filled { margin-top: 24px }
+.gate .stage { --fill: var(--surface); --phone: min(280px, 72vw); --shape: 520px; max-height: 470px }
+
+/* ---- נאמר ונכתב ---- */
+
+.lilac { border-radius: clamp(32px, 4vw, 56px); background: var(--tertiary-container); color: var(--on-tertiary-container); padding: clamp(32px, 5vw, 72px) }
+.pairs { margin-top: clamp(24px, 3vw, 40px); display: grid; gap: 3px }
+.pairs li { display: grid; gap: 4px 32px; align-items: center; padding: 18px clamp(20px, 2.4vw, 32px); background: var(--surface-container-lowest); color: var(--on-surface); border-radius: 8px }
+.pairs li:first-child { border-radius: 28px 28px 8px 8px }
+.pairs li:last-child { border-radius: 8px 8px 28px 28px }
+.pairs .spoken { color: var(--on-surface-variant) }
+.pairs .written { font-size: clamp(21px, 2.1vw, 28px); line-height: 1.3; font-weight: 500 }
+.pairs mark { padding: 0 .28em; margin-inline: -.1em; border-radius: .34em; background: var(--primary-container); color: var(--on-primary-container) }
+
+/* ---- מסכים מתוך האפליקציה ---- */
+
+.screens { display: flex; gap: 12px; margin-top: clamp(28px, 3vw, 44px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px }
+.screens::-webkit-scrollbar { display: none }
+.screens figure { flex: 1 0 min(300px, 76vw); scroll-snap-align: center }
+.screens img { width: 100%; height: auto; border-radius: 32px; border: 1px solid var(--outline-variant) }
+.screens figcaption { padding: 14px 8px 0; color: var(--on-surface-variant) }
+.screens strong { display: block; color: var(--on-surface); font-weight: 500; font-size: 19px }
+
+/* ---- פרטיות ---- */
+
+.facts { display: grid; gap: 12px }
+.fact { border-radius: 36px; padding: clamp(28px, 3.4vw, 48px); background: var(--surface-container) }
+.fact h2 { font-size: clamp(28px, 3.2vw, 42px) }
+.fact p { margin-top: 14px; max-width: 46ch; color: inherit }
+.fact.dark { background: var(--inverse-surface); color: var(--inverse-on-surface) }
+.fact > .i { width: 44px; height: 44px; margin-bottom: 20px; color: var(--primary) }
+.fact.dark > .i { color: var(--inverse-primary) }
+
+/* ---- הורדה ---- */
+
+.files { display: grid; gap: 12px; margin-top: clamp(28px, 3vw, 44px) }
+.file { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center; border-radius: 36px; padding: clamp(24px, 2.6vw, 36px); background: var(--surface-container) }
+.file.main { background: var(--primary-container); color: var(--on-primary-container) }
+.file > img { grid-row: span 2; width: 76px; height: 76px }
+.file .kind { color: inherit; opacity: .85 }
+.file .btn { grid-column: 1 / -1; margin-top: 20px }
+.file .btn small { font: inherit; font-weight: 400; opacity: .85 }
+
+.group { display: none }
+.js .group { display: flex; gap: 3px; margin-top: 32px; max-width: 720px }
+.group button { position: relative; flex: 1 1 0; min-width: 0; min-height: 56px; padding: 10px 14px; border: 0; border-radius: 12px; overflow: hidden; background: var(--surface-container-high); color: var(--on-surface-variant); font: 500 17px/1.2 "Google Sans", system-ui, sans-serif; cursor: pointer; transition: border-radius .4s var(--spring), background-color .25s var(--ease) }
+.group button:first-child { border-start-start-radius: 28px; border-end-start-radius: 28px }
+.group button:last-child { border-start-end-radius: 28px; border-end-end-radius: 28px }
+.group [aria-selected="true"] { background: var(--secondary); color: var(--surface); border-radius: 28px }
+.way { margin-top: 20px; border-radius: 36px; background: var(--surface-container-low); padding: clamp(24px, 3vw, 44px); display: grid; gap: 28px }
+.way[hidden] { display: none }
+.way .works { margin-top: 10px; color: var(--on-surface-variant) }
+.steps { display: grid; gap: 18px; counter-reset: s }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; font-size: 18px }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; font-size: 20px }
+code { direction: ltr; unicode-bidi: isolate; display: block; margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--surface-container-highest); font: 14px/1.5 ui-monospace, Consolas, monospace; overflow-x: auto; text-align: left }
+
+.way .aside { grid-column: 1 / -1; color: var(--on-surface-variant) }
+.notes { display: grid; gap: 14px; margin-top: 24px }
+.notes li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start }
+.notes .i { margin-top: 2px; color: var(--secondary) }
+
+/* ---- האפליקציה האחרת ---- */
+
+.door { position: relative; display: grid; gap: 24px; align-items: center; border-radius: clamp(32px, 4vw, 56px); background: var(--primary-container); color: var(--on-primary-container); padding: clamp(32px, 5vw, 72px); overflow: hidden; text-decoration: none }
+.door h2 { margin-bottom: 14px }
+.door p { max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px) }
+.door .btn { margin-top: 26px }
+.door .peek { justify-self: center; width: clamp(140px, 22vw, 260px); height: auto }
+
+/* ---- סוף ---- */
+
+.foot { margin-top: clamp(64px, 8vw, 120px); padding-block: 40px 56px; background: var(--surface-container); color: var(--on-surface-variant); font-size: 15px }
+.foot p { max-width: 92ch }
+.foot p + p { margin-top: 10px }
+.snack { position: fixed; z-index: 8; inset: auto 16px 16px auto; max-width: min(420px, calc(100vw - 32px)); padding: 16px 20px; border-radius: 12px; background: var(--inverse-surface); color: var(--inverse-on-surface); transform: translateY(160%); visibility: hidden; transition: transform .4s var(--spring), visibility 0s .4s }
+.snack.up { transform: none; visibility: visible; transition: transform .4s var(--spring) }
+
+/* ---- מסך רחב ---- */
+
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; padding: 44px clamp(16px, 2vw, 40px); padding-inline-start: clamp(40px, 5.4vw, 88px) }
+  .hero .stage { --phone: 284px; --shape: 600px }
+  .places { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: stretch }
+  .js .apps { flex-direction: column; gap: 3px }
+  .apps button { flex: 1 1 0; min-height: 64px; padding: 8px 18px; border-radius: 8px; text-align: start }
+  .apps button:first-child { border-radius: 32px 32px 8px 8px }
+  .apps button:last-child { border-radius: 8px 8px 32px 32px }
+  .apps [aria-selected="true"], .apps [aria-selected="true"]:first-child, .apps [aria-selected="true"]:last-child { border-radius: 36px }
+  .places > div:last-child { display: grid }
+  .take { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 700px; padding: 40px clamp(32px, 4vw, 64px) }
+  .pairs li { grid-template-columns: 1fr 1fr }
+  .facts { grid-template-columns: 1.25fr 1fr }
+  .split { grid-template-columns: 1.15fr 1fr }
+  .gates { grid-template-columns: 1fr 1fr }
+  .files { grid-template-columns: 1fr 1fr }
+  .way { grid-template-columns: 1fr 1.4fr; gap: 48px }
+  .door { grid-template-columns: 1.1fr 1fr }
+}
+
+/* ---- טלפון ---- */
+
+@media (max-width: 899px) {
+  .bar nav a:not(.btn) { display: none }
+  .actions .btn { padding-inline: 22px }
+  .hero { padding: 36px 24px 32px }
+  .hero .stage { margin-top: 40px; --phone: min(250px, 66vw); --shape: 470px }
+  .apps { gap: 8px; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity }
+  .apps::-webkit-scrollbar { display: none }
+  .apps button { flex: none; min-height: 48px; padding: 0 18px 0 22px; padding-inline: 14px 20px; gap: 8px; border-radius: 16px; font-size: 17px; scroll-snap-align: center }
+  .apps [aria-selected="true"] { border-radius: 24px }
+  .apps .blob { width: 28px; height: 28px }
+  .apps .blob .shape { display: none }
+  .apps [aria-selected="true"] .blob { color: inherit }
+  .take { display: grid; justify-items: start; gap: 18px; margin-top: 14px; padding: 28px 22px; border-radius: 32px }
+  .take .tell { display: contents }
+  .take .say { position: relative; z-index: 1; margin-top: 0 }
+  .take .stage { justify-self: center; --phone: min(250px, 66vw); --shape: 420px }
+  .take .tell > p:not(.say) { order: 1 }
+  .fact, .file, .way { border-radius: 28px }
+  .screens { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-padding-inline: var(--edge) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition-duration: .01ms !important }
+}
+
+/* שם באנגלית בתוך משפט בעברית: לא נשבר באמצע */
+.name { white-space: nowrap; unicode-bidi: isolate; }
